@@ -1,28 +1,28 @@
 # cj-geochat-ultimate
 
-基础能力项目
-> 自动装配能力使开发项目更为简单和规范。
+Basic Capability Project
+> The auto-configuration capability makes development projects simpler and more standardized.
 
-## 1、编译
+## 1、Compile
 
-- 环境与版本切换问题
+- Environment and version switching issues
 
 >
-由于该工程是基础工程，为其它工程提供能力，因此在此工程中要使用固定的版本号，而不是变量。使用变量作为版本号会导致下游工程引用报错，原因：  
-> 下游工程虽然指定的是确定的版本号，但引用的能力工程由于版本号是变量，它无法在能力工程中递归解析变量定义的版本。
-> 因此不要使用maven的环境变量配置来切换版本  
-> 方法：  
-> 1、安装插件：maven project version  
-> 2、在idea右侧的maven视图面板有一向上箭头  
-> 3、点击该箭头可以自动修改工程中的所有项目版号
+Since this project is a foundational project providing capabilities for other projects, a fixed version number should be used within this project, rather than a variable. Using a variable as the version number may cause errors in downstream projects when referenced, because:
+> Although the downstream projects specify a fixed version number, the referenced capability projects cannot recursively resolve the version defined by a variable, as the version number is a variable.
+> Therefore, do not use Maven environment variables to switch versions.
+> Solution:
+> 1、Install the plugin: Maven Project Version.
+> 2、In the Maven view panel on the right side of IDEA, there is an upward arrow.
+> 3、Clicking the arrow will automatically update the version numbers of all projects in the workspace.
 
-## 2、下游工程使用
+## 2、Downstream projects use
 
-> 引用release版：cj-geochat-parent  
-> 引用snapshot版：cj-geochat-parent-snapshot  
-> 注意：不推荐直接引用父项目：cj-geochat-ultimate，原因是：如果引用的是它，则下游工程引用能力时需要手工指定版本号。
+> Reference the release version: cj-geochat-parent.
+> Reference the snapshot version: cj-geochat-parent-snapshot.
+> Note: It is not recommended to directly reference the parent project: cj-geochat-ultimate. The reason is that if it is referenced, downstream projects will need to manually specify the version number when referencing capabilities.
 
-- 例子：
+- Example：
 
 ```xml
 
@@ -42,14 +42,14 @@
 </parent>
 ```
 
-- 代码中配置能力
+- Configure capabilities in the code.
 
-> 一般在包中建一个config包，在其包下建OpenxxxConfig，其中的xxx一般写成能力名，如：
+> Generally, create a “config” package in the project, and under that package, create an “OpenXXXConfig” class, where “XXX” is usually the name of the capability, for example:
 >
-> OpenMysqlRWConfig，表示为项目打开mysql读写分离的能力。
+> OpenMysqlRWConfig, which enables the MySQL read-write separation capability for the project.
 
-使用例子如下：
-开放Eureka注册中心能力：
+An example of usage is as follows:
+Enabling Eureka Registration Center capability:
 
 ```java
 
@@ -59,7 +59,7 @@ public class OpenEurekaConfig {
 }
 ```
 
-开放远程调用(feign)能力：
+Enabling remote call (Feign) capability:
 
 ```java
 
@@ -71,7 +71,7 @@ public class OpenFeignConfig {
 
 ```
 
-开放spring doc能力：
+Enabling Spring Doc capability:
 
 ```java
 
