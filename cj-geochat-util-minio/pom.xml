@@ -6,7 +6,7 @@
     <parent>
         <groupId>cj.geochat</groupId>
         <artifactId>cj-geochat-ultimate</artifactId>
-        <version>1.5.0</version>
+        <version>1.5.1</version>
     </parent>
 
     <artifactId>cj-geochat-util-minio</artifactId>
@@ -20,7 +20,7 @@
         <dependency>
             <groupId>cj.geochat</groupId>
             <artifactId>cj-geochat-ability-util</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.1</version>
         </dependency>
     </dependencies>
     <build>
