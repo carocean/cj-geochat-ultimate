@@ -82,3 +82,9 @@ public class OpenSwaggerConfig {
 
 }
 ```
+
+### Java 17 compatibility in 1.5.1
+
+See the [Feign and MinIO compatibility notes](docs/java17-1.5.1-compatibility.md)
+for scope, dependency changes, and downstream verification.
+See also the [changelog](CHANGELOG.md).

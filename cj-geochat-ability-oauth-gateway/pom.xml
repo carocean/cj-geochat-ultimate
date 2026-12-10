@@ -6,7 +6,7 @@
     <parent>
         <groupId>cj.geochat</groupId>
         <artifactId>cj-geochat-ultimate</artifactId>
-        <version>1.5.0</version>
+        <version>1.5.1</version>
     </parent>
 
     <artifactId>cj-geochat-ability-oauth-gateway</artifactId>
@@ -20,13 +20,13 @@
         <dependency>
             <groupId>cj.geochat</groupId>
             <artifactId>cj-geochat-ability-api</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.1</version>
         </dependency>
         <dependency>
             <groupId>cj.geochat</groupId>
             <artifactId>cj-geochat-ability-config</artifactId>
             <type>pom</type>
-            <version>1.5.0</version>
+            <version>1.5.1</version>
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>

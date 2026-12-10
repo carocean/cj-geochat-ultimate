@@ -6,7 +6,7 @@
     <parent>
         <groupId>cj.geochat</groupId>
         <artifactId>cj-geochat-ultimate</artifactId>
-        <version>1.5.0</version>
+        <version>1.5.1</version>
     </parent>
 
     <artifactId>cj-geochat-ability-oauth-server-redis</artifactId>
@@ -20,12 +20,12 @@
         <dependency>
             <groupId>cj.geochat</groupId>
             <artifactId>cj-geochat-ability-oauth-server</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.1</version>
         </dependency>
         <dependency>
             <groupId>cj.geochat</groupId>
             <artifactId>cj-geochat-ability-redis</artifactId>
-            <version>1.5.0</version>
+            <version>1.5.1</version>
         </dependency>
     </dependencies>
     <build>

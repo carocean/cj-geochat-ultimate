@@ -18,6 +18,7 @@ import org.springframework.cloud.openfeign.support.SpringDecoder;
 import org.springframework.cloud.openfeign.support.SpringMvcContract;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.annotation.AnnotatedElementUtils;
 import org.springframework.web.bind.annotation.RequestMapping;
 
 import java.lang.reflect.Method;
@@ -56,8 +57,9 @@ public class DefaultFeignConfiguration {
 
             for (int i = 0; i < length; ++i) {
                 Method method = methods[i];
-                RequestMapping requestMapping = method.getAnnotation(RequestMapping.class);
-                if (requestMapping == null) {
+                // Spring MVC mapping annotations such as @GetMapping are composed.
+                // Only widen the contract gate; legacy envelope decoding stays unchanged.
+                if (AnnotatedElementUtils.getMergedAnnotation(method, RequestMapping.class) == null) {
                     continue;
                 }
                 if (method.getDeclaringClass() != Object.class && (method.getModifiers() & 8) == 0 && !Util.isDefault(method)) {
