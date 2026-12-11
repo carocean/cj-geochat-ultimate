@@ -7,7 +7,7 @@
         <groupId>cj.geochat</groupId>
         <artifactId>cj-geochat-ultimate</artifactId>
         <!--不要指定为snapshots版。只指定正式版，会依据父pom的环境而变化-->
-        <version>1.5.1</version>
+        <version>1.5.2</version>
         <!--        <relativePath/> &lt;!&ndash; lookup parent from repository &ndash;&gt;-->
     </parent>
 
@@ -29,109 +29,109 @@
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-util</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-api</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-config</artifactId>
                 <type>pom</type>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-elasticsearch</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-mongodb</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-eureka</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-feign</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-util-minio</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-minio</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-mybatis</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-redis</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-swagger</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-web</artifactId>
                 <type>pom</type>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-banner</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-kafka</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-websocket</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-oauth-server</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-oauth-server-redis</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-oauth-gateway</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-oauth-iapp</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
             <dependency>
                 <groupId>cj.geochat</groupId>
                 <artifactId>cj-geochat-ability-oauth-oapp</artifactId>
-                <version>1.5.1</version>
+                <version>1.5.2</version>
             </dependency>
         </dependencies>
     </dependencyManagement>
