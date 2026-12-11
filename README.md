@@ -1,5 +1,7 @@
 # cj-geochat-ultimate
 
+- [Java 17 compact date parsing and verification](docs/java17-date-utils.md) (1.5.2)
+
 Basic Capability Project
 > The auto-configuration capability makes development projects simpler and more standardized.
 
@@ -18,7 +20,9 @@ Since this project is a foundational project providing capabilities for other pr
 
 ## 2、Downstream projects use
 
-> Reference the release version: cj-geochat-parent.
+> Use Java 17 and the cj-geochat-parent 1.5.2 artifacts after installing
+> this source checkout to your local Maven cache. The Git tag alone does
+> not publish Maven packages or upgrade companion repositories.
 > Reference the snapshot version: cj-geochat-parent-snapshot.
 > Note: It is not recommended to directly reference the parent project: cj-geochat-ultimate. The reason is that if it is referenced, downstream projects will need to manually specify the version number when referencing capabilities.
 
@@ -29,7 +33,7 @@ Since this project is a foundational project providing capabilities for other pr
 <parent>
     <groupId>cj.geochat</groupId>
     <artifactId>cj-geochat-parent</artifactId>
-    <version>1.5.0</version>
+    <version>1.5.2</version>
 </parent>
 ```
 
@@ -88,3 +92,17 @@ public class OpenSwaggerConfig {
 See the [Feign and MinIO compatibility notes](docs/java17-1.5.1-compatibility.md)
 for scope, dependency changes, and downstream verification.
 See also the [changelog](CHANGELOG.md).
+
+For a no-registry, offline build rehearsal of the 1.5.1 source and its
+companions, see the [local Java 17 bootstrap](docs/java17-local-bootstrap.md).
+
+### Java 17 API envelope verification
+
+See [response wrapping and thin-consumer tests](docs/java17-api-consumer.md)
+for the 1.5.2 Spring MVC behavior and a local reproduction.
+
+The [Java 17 WebSocket startup verification](docs/java17-websocket-consumer.md)
+covers standalone workers and servlet endpoint registration against the packaged ability.
+
+See [Java 17 OpenAPI metadata](docs/java17-swagger-metadata.md) for the
+1.5.2 metadata defaults and the packaged-consumer test.
