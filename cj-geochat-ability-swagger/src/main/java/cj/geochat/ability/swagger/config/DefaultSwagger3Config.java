@@ -22,6 +22,7 @@ import org.springframework.boot.context.properties.EnableConfigurationProperties
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.util.StringUtils;
 
 import java.util.Collections;
 
@@ -40,15 +41,18 @@ public class DefaultSwagger3Config implements BeanPostProcessor {
     @Bean
     public OpenAPI springDocOpenAPI() {
         Info info = properties.getInfo();
+        if (info == null) {
+            info = new Info();
+        }
         License license = info.getLicense() == null ? new License() : info.getLicense();
         Contact contact = info.getContact() == null ? new Contact() : info.getContact();
         SecurityScheme token = properties.getToken();
         ExternalDocumentation externalDocumentation = properties.getExternalDocs();
 
         OpenAPI openAPI = new OpenAPI().info(new Info()
-                .title(info.getTitle())
+                .title(StringUtils.hasText(info.getTitle()) ? info.getTitle() : "GeoChat API")
                 .description(info.getDescription())
-                .version(info.getVersion())
+                .version(StringUtils.hasText(info.getVersion()) ? info.getVersion() : "unspecified")
                 .summary(info.getSummary())
                 .contact(new Contact()
                         .name(contact.getName())
@@ -65,18 +69,19 @@ public class DefaultSwagger3Config implements BeanPostProcessor {
             openAPI.externalDocs(externalDocumentation);
         }
         if (token != null) {
-            openAPI.components(new Components()
-                            .addSecuritySchemes(token.getName(), token)
-                            .addParameters(token.getName(), new Parameter()
-                                    .name(token.getName())
-                                    .in(token.getIn().name())
-                                    .schema(new StringSchema().name(token.getScheme()))
-                            )
-                    )
-                    .addSecurityItem(new SecurityRequirement()
-                            .addList(token.getName())
-                    )
-            ;
+            Components components = new Components().addSecuritySchemes(token.getName(), token);
+            SecurityScheme.In location = token.getIn();
+            if (location == null && token.getType() == SecurityScheme.Type.APIKEY) {
+                throw new IllegalArgumentException("appdoc.token.in is required for an API key");
+            }
+            if (location != null) {
+                components.addParameters(token.getName(), new Parameter()
+                        .name(token.getName())
+                        .in(location.toString())
+                        .schema(new StringSchema().name(token.getScheme())));
+            }
+            openAPI.components(components)
+                    .addSecurityItem(new SecurityRequirement().addList(token.getName()));
         }
         // 配置Authorizations
         return openAPI;
